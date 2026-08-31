@@ -1,801 +1,1320 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<title>TaskNova BD — Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskNova BD</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 :root{
   --bg:#070914;
-  --card:rgba(18,24,48,.68);
-  --card2:rgba(10,15,32,.78);
+  --text:#ffffff;
+  --muted:#9ca8c7;
   --border:rgba(255,255,255,.12);
-  --text:#fff;
-  --muted:#9da8c5;
-  --purple:#8b5cf6;
-  --cyan:#00d9ff;
-  --green:#36e0a0;
-  --pink:#ff4ecd;
-  --yellow:#ffd166;
-  --danger:#ff5470;
 }
-html{scroll-behavior:smooth}
+
+html,body{
+  min-height:100%;
+}
+
 body{
-  min-height:100vh;
-  color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(circle at 10% 5%,rgba(139,92,246,.30),transparent 28%),
-    radial-gradient(circle at 95% 15%,rgba(0,217,255,.22),transparent 28%),
-    radial-gradient(circle at 50% 100%,rgba(255,78,205,.12),transparent 30%),
-    var(--bg);
+  color:var(--text);
+  background:#070914;
   overflow-x:hidden;
+  transition:background .6s ease;
 }
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(120deg,transparent,rgba(255,255,255,.025),transparent);
+
+/* ===== THEMES ===== */
+
+body.home-theme{
+  background:
+    radial-gradient(circle at 10% 10%,#702cff55,transparent 30%),
+    radial-gradient(circle at 90% 20%,#00d9ff35,transparent 28%),
+    linear-gradient(135deg,#070914,#101332,#080914);
 }
-button,input{
-  font:inherit;
+
+body.tasks-theme{
+  background:
+    radial-gradient(circle at 10% 20%,#00bfff55,transparent 30%),
+    radial-gradient(circle at 90% 80%,#0066ff35,transparent 32%),
+    linear-gradient(135deg,#041019,#061c2c,#050914);
 }
-button{cursor:pointer}
-.hidden{display:none!important}
+
+body.wallet-theme{
+  background:
+    radial-gradient(circle at 20% 10%,#00e59b50,transparent 30%),
+    radial-gradient(circle at 90% 80%,#ffd16635,transparent 30%),
+    linear-gradient(135deg,#03130f,#06231b,#090e0c);
+}
+
+body.referral-theme{
+  background:
+    radial-gradient(circle at 15% 15%,#ff36c850,transparent 30%),
+    radial-gradient(circle at 90% 75%,#9d4edd40,transparent 30%),
+    linear-gradient(135deg,#160713,#23091d,#0c0714);
+}
+
+body.leader-theme{
+  background:
+    radial-gradient(circle at 50% 0%,#ffd16655,transparent 28%),
+    radial-gradient(circle at 10% 80%,#ff8c0035,transparent 30%),
+    linear-gradient(135deg,#161005,#211707,#090807);
+}
+
+body.profile-theme{
+  background:
+    radial-gradient(circle at 20% 10%,#9b5cff50,transparent 30%),
+    radial-gradient(circle at 90% 80%,#6366f135,transparent 30%),
+    linear-gradient(135deg,#0c0718,#15102b,#070914);
+}
+
+/* ===== APP ===== */
+
 .app{
-  width:100%;
-  max-width:1100px;
+  width:min(1100px,100%);
   margin:auto;
-  padding:18px 16px 105px;
+  padding:18px 15px 110px;
 }
-.glass{
-  background:var(--card);
-  border:1px solid var(--border);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 18px 50px rgba(0,0,0,.25);
-  border-radius:24px;
-}
-.top{
+
+/* ===== TOP ===== */
+
+.topbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
   margin-bottom:18px;
 }
+
 .logo{
   font-size:25px;
   font-weight:950;
-  letter-spacing:-.8px;
-  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));
+  letter-spacing:-1px;
+}
+
+.logo span{
+  background:linear-gradient(90deg,#9b5cff,#00d9ff,#ff4ecd);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
-.status{
-  font-size:12px;
-  color:var(--green);
-  padding:7px 11px;
-  border:1px solid rgba(54,224,160,.25);
-  background:rgba(54,224,160,.08);
+
+.online{
+  padding:7px 12px;
   border-radius:99px;
+  font-size:11px;
+  color:#51f0b1;
+  background:#51f0b112;
+  border:1px solid #51f0b130;
 }
+
+/* ===== PAGE ===== */
+
+.page{
+  animation:pageIn .45s ease;
+}
+
+@keyframes pageIn{
+  from{
+    opacity:0;
+    transform:translateY(14px) scale(.985);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* ===== GLASS ===== */
+
+.glass{
+  background:rgba(255,255,255,.065);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:
+    0 20px 55px rgba(0,0,0,.25),
+    inset 0 1px rgba(255,255,255,.04);
+  border-radius:25px;
+}
+
+/* ===== HOME ===== */
+
 .hero{
+  padding:30px;
   position:relative;
   overflow:hidden;
-  padding:26px;
-  margin-bottom:16px;
-  background:
-    linear-gradient(135deg,rgba(139,92,246,.28),rgba(0,217,255,.10)),
-    var(--card);
 }
-.hero:after{
+
+.hero:before{
   content:"";
   position:absolute;
-  width:180px;height:180px;
+  width:230px;
+  height:230px;
   border-radius:50%;
-  right:-70px;top:-70px;
-  background:rgba(0,217,255,.12);
-  filter:blur(4px);
+  right:-100px;
+  top:-100px;
+  background:#00d9ff20;
+  filter:blur(12px);
 }
-.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:9px}
-.hero p{color:var(--muted);line-height:1.6}
-.hero-actions{
+
+.hero small{
+  color:#00d9ff;
+  font-weight:800;
+}
+
+.hero h1{
+  font-size:clamp(34px,7vw,60px);
+  line-height:1;
+  margin:12px 0;
+}
+
+.gradient{
+  background:linear-gradient(90deg,#a56cff,#00d9ff,#ff4ecd);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:650px;
+  line-height:1.7;
+}
+
+.buttons{
   display:flex;
-  flex-wrap:wrap;
   gap:10px;
-  margin-top:18px;
+  flex-wrap:wrap;
+  margin-top:20px;
 }
+
 .btn{
   border:0;
   color:white;
-  border-radius:14px;
-  padding:12px 17px;
-  font-weight:800;
-  background:linear-gradient(100deg,var(--purple),var(--cyan));
-  box-shadow:0 0 22px rgba(0,217,255,.12);
+  font-weight:900;
+  padding:13px 18px;
+  border-radius:15px;
+  background:linear-gradient(100deg,#7955ff,#00bfe9);
+  box-shadow:0 0 25px #00d9ff18;
   transition:.2s;
 }
-.btn:hover{transform:translateY(-2px)}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 30px #00d9ff35;
+}
+
 .btn.secondary{
   background:rgba(255,255,255,.07);
   border:1px solid var(--border);
 }
-.btn.green{background:linear-gradient(100deg,#079b70,#36e0a0)}
-.btn.small{padding:9px 12px;font-size:13px}
-.grid{
+
+.btn.green{
+  background:linear-gradient(100deg,#00a875,#35e0a0);
+}
+
+.btn.pink{
+  background:linear-gradient(100deg,#e9369b,#8c55ff);
+}
+
+.btn.gold{
+  color:#211700;
+  background:linear-gradient(100deg,#ffd166,#ff9f1c);
+}
+
+.btn.small{
+  padding:9px 12px;
+  font-size:12px;
+}
+
+/* ===== STATS ===== */
+
+.stats{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
-  margin-bottom:16px;
+  margin-top:15px;
 }
+
 .stat{
-  padding:17px;
-  min-height:112px;
+  padding:18px;
 }
-.stat .icon{font-size:23px}
-.stat .label{color:var(--muted);font-size:13px;margin-top:9px}
-.stat .value{font-size:24px;font-weight:900;margin-top:4px}
-.balance{
-  padding:22px;
-  margin-bottom:16px;
-  background:
-    linear-gradient(135deg,rgba(139,92,246,.48),rgba(0,217,255,.25)),
-    var(--card);
+
+.icon{
+  font-size:25px;
 }
-.balance-label{color:#d7dcf0}
-.balance-value{
-  font-size:42px;
+
+.label{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+
+.value{
+  font-size:24px;
   font-weight:950;
-  margin:7px 0;
+  margin-top:5px;
 }
+
+/* ===== BALANCE ===== */
+
+.balance{
+  margin-top:15px;
+  padding:23px;
+  background:
+    linear-gradient(135deg,#8b5cf633,#00d9ff18),
+    rgba(255,255,255,.06);
+}
+
+.balance-title{
+  color:#b8c1da;
+  font-size:13px;
+}
+
+.balance-number{
+  font-size:43px;
+  font-weight:950;
+  margin:8px 0;
+}
+
 .progress{
   height:10px;
   border-radius:20px;
   overflow:hidden;
-  background:rgba(255,255,255,.09);
+  background:#ffffff0d;
   margin-top:14px;
 }
+
 .progress span{
   display:block;
-  height:100%;
   width:35%;
+  height:100%;
+  background:linear-gradient(90deg,#8b5cf6,#00d9ff);
   border-radius:20px;
-  background:linear-gradient(90deg,var(--purple),var(--cyan));
 }
-.section{padding:20px;margin-bottom:16px}
-.section-head{
+
+/* ===== SECTION ===== */
+
+.section{
+  margin-top:15px;
+  padding:21px;
+}
+
+.section-title{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  margin-bottom:14px;
+  margin-bottom:15px;
 }
-.section-head h2{font-size:20px}
-.muted{color:var(--muted);line-height:1.55;font-size:14px}
-.task-search{
-  display:flex;
-  gap:9px;
-  margin-bottom:12px;
+
+.section-title h2{
+  font-size:20px;
 }
-input{
+
+.muted{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:13px;
+}
+
+/* ===== TASKS ===== */
+
+.search{
   width:100%;
-  color:white;
+  padding:13px 15px;
+  border-radius:14px;
   outline:none;
   border:1px solid var(--border);
-  background:rgba(0,0,0,.22);
-  border-radius:13px;
-  padding:12px 13px;
+  background:#00000022;
+  color:white;
+  margin-bottom:12px;
 }
-input:focus{border-color:var(--purple)}
-.tasks{display:grid;gap:11px}
+
+.tasks{
+  display:grid;
+  gap:11px;
+}
+
 .task{
   padding:17px;
-  border:1px solid var(--border);
-  background:var(--card2);
   border-radius:19px;
+  background:#ffffff07;
+  border:1px solid var(--border);
+  transition:.2s;
 }
-.task-top{
+
+.task:hover{
+  transform:translateY(-2px);
+  border-color:#00d9ff45;
+}
+
+.task-head{
   display:flex;
   justify-content:space-between;
-  gap:10px;
+  gap:12px;
 }
-.task h3{font-size:17px;margin-bottom:6px}
+
+.task h3{
+  font-size:16px;
+  margin-bottom:6px;
+}
+
 .reward{
   white-space:nowrap;
-  color:var(--green);
-  font-weight:900;
+  color:#35e0a0;
+  font-weight:950;
 }
-.chip{
+
+.tag{
   display:inline-block;
-  margin-top:10px;
-  padding:6px 9px;
+  margin-top:9px;
+  padding:5px 9px;
   border-radius:99px;
-  background:rgba(139,92,246,.12);
-  border:1px solid rgba(139,92,246,.22);
-  color:#c8b8ff;
-  font-size:11px;
+  font-size:10px;
+  color:#8edfff;
+  background:#00d9ff0d;
+  border:1px solid #00d9ff20;
 }
+
 .task-actions{
   display:flex;
   gap:8px;
   margin-top:13px;
 }
-.task-actions .btn{flex:1}
+
+.task-actions .btn{
+  flex:1;
+}
+
 .empty{
   text-align:center;
-  padding:30px 10px;
+  padding:35px 10px;
   color:var(--muted);
 }
-.list{display:grid;gap:10px}
-.row{
+
+/* ===== WALLET ===== */
+
+.wallet-card{
+  padding:25px;
+  background:
+    linear-gradient(135deg,#00d99b25,#ffd16612),
+    rgba(255,255,255,.06);
+}
+
+.wallet-card .balance-number{
+  color:#62f0b6;
+}
+
+.transaction{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
   padding:14px;
-  background:var(--card2);
-  border:1px solid var(--border);
   border-radius:16px;
+  background:#ffffff06;
+  border:1px solid var(--border);
+  margin-top:9px;
 }
-.row-title{font-weight:800}
-.row-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.green-text{color:var(--green);font-weight:900}
-.yellow-text{color:var(--yellow);font-weight:900}
-.pink-text{color:var(--pink);font-weight:900}
-.rank{
-  width:35px;height:35px;
-  display:grid;place-items:center;
-  border-radius:50%;
-  background:rgba(139,92,246,.14);
+
+.plus{
+  color:#42e4a5;
   font-weight:900;
 }
-.refbox{
-  padding:17px;
-  border:1px dashed rgba(0,217,255,.35);
-  border-radius:18px;
-  background:rgba(0,217,255,.05);
-}
-.refcode{
-  margin:11px 0;
-  padding:13px;
+
+/* ===== REFERRAL ===== */
+
+.ref-card{
   text-align:center;
-  font-size:20px;
+  padding:30px;
+  background:
+    linear-gradient(135deg,#ff4ecd20,#9b5cff20),
+    rgba(255,255,255,.06);
+}
+
+.ref-icon{
+  font-size:50px;
+}
+
+.ref-card h2{
+  margin:10px 0;
+}
+
+.code{
+  margin:18px 0;
+  padding:15px;
+  font-size:22px;
   font-weight:950;
-  letter-spacing:2px;
-  border-radius:13px;
-  background:rgba(0,0,0,.25);
+  letter-spacing:3px;
+  border-radius:15px;
+  background:#00000030;
+  border:1px dashed #ff4ecd60;
 }
-.bottom-nav{
-  position:fixed;
-  z-index:50;
-  left:50%;
-  bottom:13px;
-  transform:translateX(-50%);
-  width:min(94%,650px);
-  padding:8px;
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:5px;
-  background:rgba(9,13,29,.82);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:22px;
-  backdrop-filter:blur(20px);
-  box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 30px rgba(139,92,246,.12);
-}
-.nav-btn{
-  border:0;
-  background:transparent;
-  color:#8791ad;
-  padding:9px 4px;
-  border-radius:16px;
-  font-size:11px;
-  font-weight:800;
-}
-.nav-btn span{display:block;font-size:20px;margin-bottom:3px}
-.nav-btn.active{
-  color:white;
-  background:linear-gradient(135deg,rgba(139,92,246,.30),rgba(0,217,255,.12));
-  box-shadow:inset 0 0 20px rgba(139,92,246,.08);
-}
-.toast{
-  position:fixed;
-  z-index:100;
-  left:50%;
-  top:18px;
-  transform:translate(-50%,-130px);
-  padding:13px 17px;
-  border-radius:14px;
-  background:#12182c;
+
+/* ===== LEADERBOARD ===== */
+
+.rank-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  border-radius:17px;
+  background:#ffffff07;
   border:1px solid var(--border);
-  box-shadow:0 12px 35px rgba(0,0,0,.4);
-  transition:.3s;
-  max-width:90%;
-  text-align:center;
+  margin-top:9px;
 }
-.toast.show{transform:translate(-50%,0)}
+
+.rank-number{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-weight:950;
+  background:#ffd16620;
+  color:#ffd166;
+}
+
+.rank-info{
+  flex:1;
+}
+
+.rank-money{
+  color:#ffd166;
+  font-weight:950;
+}
+
+/* ===== PROFILE ===== */
+
+.profile-head{
+  text-align:center;
+  padding:30px;
+}
+
+.avatar{
+  width:82px;
+  height:82px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:35px;
+  background:linear-gradient(135deg,#9b5cff,#00d9ff);
+  box-shadow:0 0 35px #9b5cff40;
+}
+
+.profile-head h2{
+  margin-top:12px;
+}
+
+.info{
+  display:grid;
+  gap:9px;
+  margin-top:15px;
+}
+
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  padding:14px;
+  border-radius:15px;
+  background:#ffffff06;
+  border:1px solid var(--border);
+}
+
+.info-row span:first-child{
+  color:var(--muted);
+}
+
+/* ===== BONUS ===== */
+
+.bonus{
+  padding:22px;
+  background:
+    linear-gradient(135deg,#ffd16620,#ff8c0015),
+    rgba(255,255,255,.06);
+}
+
+.bonus h2{
+  color:#ffd166;
+}
+
+/* ===== MODAL ===== */
+
 .modal{
   position:fixed;
   inset:0;
-  z-index:80;
+  z-index:100;
   display:grid;
   place-items:center;
   padding:18px;
-  background:rgba(0,0,0,.65);
+  background:#000000aa;
   backdrop-filter:blur(8px);
 }
+
 .modal-box{
-  width:min(520px,100%);
-  padding:22px;
+  width:min(500px,100%);
+  padding:23px;
 }
-.modal-box textarea{
+
+textarea{
   width:100%;
   min-height:120px;
-  margin-top:12px;
-  padding:13px;
-  color:white;
-  background:#080c18;
-  border:1px solid var(--border);
-  border-radius:13px;
   resize:vertical;
+  margin-top:13px;
+  padding:13px;
   outline:none;
+  color:white;
+  background:#060914;
+  border:1px solid var(--border);
+  border-radius:14px;
 }
-.modal-actions{display:flex;gap:9px;margin-top:12px}
-.modal-actions button{flex:1}
-.notice{
-  padding:14px;
+
+.modal-buttons{
+  display:flex;
+  gap:9px;
+  margin-top:11px;
+}
+
+.modal-buttons button{
+  flex:1;
+}
+
+/* ===== NAV ===== */
+
+.nav{
+  position:fixed;
+  z-index:90;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(96%,680px);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:4px;
+  padding:8px;
+  border-radius:23px;
+  background:#080c18d9;
+  border:1px solid #ffffff18;
+  backdrop-filter:blur(22px);
+  box-shadow:
+    0 15px 50px #00000080,
+    0 0 30px #7c3cff18;
+}
+
+.nav button{
+  border:0;
+  background:transparent;
+  color:#78839e;
+  border-radius:17px;
+  padding:9px 3px;
+  font-size:10px;
+  font-weight:900;
+  transition:.25s;
+}
+
+.nav button span{
+  display:block;
+  font-size:20px;
+  margin-bottom:3px;
+}
+
+.nav button.active{
+  color:white;
+  background:linear-gradient(135deg,#8b5cf638,#00d9ff14);
+  box-shadow:0 0 20px #8b5cf620;
+}
+
+/* ===== TOAST ===== */
+
+.toast{
+  position:fixed;
+  z-index:200;
+  top:18px;
+  left:50%;
+  transform:translate(-50%,-130px);
+  padding:13px 17px;
+  max-width:90%;
   border-radius:15px;
-  border:1px solid rgba(255,209,102,.18);
-  background:rgba(255,209,102,.06);
-  color:#ffe39a;
-}
-.footer{
+  background:#11172b;
+  border:1px solid #ffffff18;
+  box-shadow:0 15px 40px #00000066;
+  transition:.3s;
   text-align:center;
-  color:#68728e;
-  font-size:12px;
-  padding:10px;
 }
+
+.toast.show{
+  transform:translate(-50%,0);
+}
+
+/* ===== HIDDEN ===== */
+
+.hidden{
+  display:none!important;
+}
+
+/* ===== MOBILE ===== */
+
 @media(max-width:800px){
-  .grid{grid-template-columns:repeat(2,1fr)}
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
 }
+
 @media(max-width:520px){
-  .app{padding:12px 12px 100px}
-  .hero{padding:21px}
-  .balance-value{font-size:34px}
-  .task-actions{flex-direction:column}
-  .top{margin-bottom:12px}
+
+  .app{
+    padding:13px 12px 105px;
+  }
+
+  .hero{
+    padding:23px;
+  }
+
+  .hero h1{
+    font-size:39px;
+  }
+
+  .balance-number{
+    font-size:34px;
+  }
+
+  .task-actions{
+    flex-direction:column;
+  }
+
+  .topbar{
+    margin-bottom:12px;
+  }
 }
 </style>
 </head>
 
-<body>
+<body class="home-theme">
 
 <div id="toast" class="toast"></div>
 
 <div class="app">
 
-  <div class="top">
-    <div class="logo">⚡ TaskNova BD</div>
-    <div class="status">● Demo Online</div>
-  </div>
+  <header class="topbar">
+    <div class="logo">⚡ <span>TaskNova BD</span></div>
+    <div class="online">● ONLINE</div>
+  </header>
+
 
   <!-- HOME -->
-  <main id="homePage">
+  <section id="home" class="page">
 
-    <section class="glass hero">
-      <h1>Earn Smarter. 🚀</h1>
+    <div class="glass hero">
+
+      <small>WELCOME TO TASKNOVA</small>
+
+      <h1>
+        Earn<br>
+        <span class="gradient">Smarter.</span>
+      </h1>
+
       <p>
-        ছোট ছোট online task সম্পূর্ণ করুন, progress দেখুন
-        এবং আপনার demo earnings পরিচালনা করুন।
+        Complete simple demo tasks, track your progress,
+        explore rewards and enjoy a futuristic task dashboard.
       </p>
 
-      <div class="hero-actions">
-        <button class="btn" onclick="go('tasks')">📋 Find Tasks</button>
-        <button class="btn secondary" onclick="go('referral')">👥 Referral</button>
-      </div>
-    </section>
+      <div class="buttons">
+        <button class="btn" onclick="showPage('tasks')">
+          📋 Explore Tasks
+        </button>
 
-    <section class="glass balance">
-      <div class="balance-label">Available Demo Balance</div>
-      <div class="balance-value">৳ <span id="homeBalance">0.00</span></div>
-      <div class="muted">Demo wallet — real money নয়</div>
-      <div class="progress"><span id="progressBar"></span></div>
+        <button class="btn secondary" onclick="showPage('referral')">
+          👥 Invite Friends
+        </button>
+      </div>
+
+    </div>
+
+
+    <div class="glass balance">
+
+      <div class="balance-title">
+        Available Demo Balance
+      </div>
+
+      <div class="balance-number">
+        ৳ <span id="homeBalance">0.00</span>
+      </div>
+
+      <div class="muted">
+        Demo balance — not real money
+      </div>
+
+      <div class="progress">
+        <span id="homeProgress"></span>
+      </div>
+
       <div class="muted" style="margin-top:7px">
-        Today's Progress: <b id="progressText">35%</b>
+        Today's Progress:
+        <b id="homeProgressText">35%</b>
       </div>
-    </section>
 
-    <section class="grid">
+    </div>
+
+
+    <div class="stats">
+
       <div class="glass stat">
         <div class="icon">💰</div>
         <div class="label">Total Earned</div>
-        <div class="value">৳<span id="totalEarned">0</span></div>
+        <div class="value">
+          ৳<span id="totalEarned">0</span>
+        </div>
       </div>
 
       <div class="glass stat">
         <div class="icon">📋</div>
-        <div class="label">Completed Tasks</div>
-        <div class="value" id="completedCount">0</div>
+        <div class="label">Completed</div>
+        <div class="value" id="completed">0</div>
       </div>
 
       <div class="glass stat">
         <div class="icon">⏳</div>
         <div class="label">Pending</div>
-        <div class="value" id="pendingCount">0</div>
+        <div class="value" id="pending">0</div>
       </div>
 
       <div class="glass stat">
         <div class="icon">👥</div>
         <div class="label">Referrals</div>
-        <div class="value" id="refCount">0</div>
+        <div class="value" id="referrals">0</div>
       </div>
-    </section>
 
-    <section class="glass section">
-      <div class="section-head">
+    </div>
+
+
+    <div class="glass section">
+
+      <div class="section-title">
         <h2>⚡ Quick Access</h2>
       </div>
 
-      <div class="grid" style="margin:0">
-        <button class="btn" onclick="go('tasks')">📋 Tasks</button>
-        <button class="btn" onclick="go('wallet')">💰 Wallet</button>
-        <button class="btn" onclick="go('referral')">👥 Referral</button>
-        <button class="btn" onclick="dailyBonus()">🎁 Daily Bonus</button>
+      <div class="buttons">
+
+        <button class="btn" onclick="showPage('tasks')">
+          📋 Tasks
+        </button>
+
+        <button class="btn green" onclick="showPage('wallet')">
+          💰 Wallet
+        </button>
+
+        <button class="btn pink" onclick="showPage('referral')">
+          👥 Referral
+        </button>
+
+        <button class="btn gold" onclick="claimBonus()">
+          🎁 Bonus
+        </button>
+
       </div>
-    </section>
 
-    <section class="glass section">
-      <div class="section-head">
-        <h2>🔔 Latest Updates</h2>
-      </div>
+    </div>
 
-      <div class="list">
-        <div class="row">
-          <div>
-            <div class="row-title">Welcome to TaskNova BD</div>
-            <div class="row-sub">Demo platform successfully loaded.</div>
-          </div>
-          <span class="chip">NEW</span>
-        </div>
 
-        <div class="row">
-          <div>
-            <div class="row-title">🎁 Daily Bonus</div>
-            <div class="row-sub">আজকের demo bonus check করুন।</div>
-          </div>
-          <button class="btn small" onclick="dailyBonus()">Check</button>
-        </div>
-      </div>
-    </section>
+    <div class="glass section bonus">
 
-  </main>
+      <h2>🎁 Daily Demo Bonus</h2>
+
+      <p class="muted" style="margin-top:7px">
+        Claim today's demo reward and test the wallet system.
+      </p>
+
+      <button
+        class="btn gold"
+        style="margin-top:13px"
+        onclick="claimBonus()"
+      >
+        Claim Bonus
+      </button>
+
+    </div>
+
+  </section>
 
 
   <!-- TASKS -->
-  <main id="tasksPage" class="hidden">
+  <section id="tasks" class="page hidden">
 
-    <section class="glass section">
-      <div class="section-head">
+    <div class="glass section">
+
+      <div class="section-title">
+
         <div>
-          <h2>📋 Available Tasks</h2>
-          <p class="muted">Demo tasks — শুধু testing-এর জন্য।</p>
+          <h2>💙 Task Center</h2>
+
+          <p class="muted">
+            Find and submit available demo tasks.
+          </p>
         </div>
 
         <button class="btn small" onclick="refreshTasks()">
           🔄 Refresh
         </button>
+
       </div>
 
-      <div class="task-search">
-        <input
-          id="taskSearch"
-          type="search"
-          placeholder="🔎 Search task..."
-          oninput="renderTasks()"
-        >
-      </div>
+      <input
+        id="taskSearch"
+        class="search"
+        type="search"
+        placeholder="🔎 Search tasks..."
+        oninput="renderTasks()"
+      >
 
-      <div class="tasks" id="taskList"></div>
-    </section>
+      <div id="taskList" class="tasks"></div>
 
-  </main>
+    </div>
+
+  </section>
 
 
   <!-- WALLET -->
-  <main id="walletPage" class="hidden">
+  <section id="wallet" class="page hidden">
 
-    <section class="glass balance">
-      <div class="balance-label">Demo Wallet Balance</div>
-      <div class="balance-value">৳ <span id="walletBalance">0.00</span></div>
-      <div class="muted">এটি কোনো real financial balance নয়।</div>
-    </section>
+    <div class="glass wallet-card section">
 
-    <section class="glass section">
-      <div class="section-head">
-        <h2>💰 Transaction History</h2>
+      <div class="balance-title">
+        Demo Wallet
       </div>
-      <div class="list" id="transactions"></div>
-    </section>
 
-    <section class="glass section">
-      <div class="notice">
-        🔒 Real withdrawal/payment এখনো চালু নেই।
-        Future version-এ secure backend যোগ করা যাবে।
+      <div class="balance-number">
+        ৳ <span id="walletBalance">0.00</span>
       </div>
-    </section>
 
-  </main>
+      <p class="muted">
+        Demo wallet only. No real withdrawal is enabled.
+      </p>
+
+    </div>
+
+
+    <div class="glass section">
+
+      <div class="section-title">
+        <h2>💳 Transactions</h2>
+      </div>
+
+      <div id="transactions"></div>
+
+    </div>
+
+
+    <div class="glass section">
+
+      <div class="muted">
+        🔒 Real payments and withdrawals are intentionally
+        disabled in this demo.
+      </div>
+
+    </div>
+
+  </section>
 
 
   <!-- REFERRAL -->
-  <main id="referralPage" class="hidden">
+  <section id="referral" class="page hidden">
 
-    <section class="glass section">
-      <div class="section-head">
-        <div>
-          <h2>👥 Referral Program</h2>
-          <p class="muted">বন্ধু invite করার demo interface।</p>
-        </div>
+    <div class="glass ref-card">
+
+      <div class="ref-icon">👥</div>
+
+      <h2>Invite & Grow</h2>
+
+      <p class="muted">
+        Share your demo referral code with friends.
+      </p>
+
+      <div class="code" id="refCode">
+        TNBD-0000
       </div>
 
-      <div class="refbox">
-        <div class="muted">Your referral code</div>
-        <div class="refcode" id="refCode">TNBD-0000</div>
-        <button class="btn" onclick="copyReferral()">📋 Copy Code</button>
-      </div>
-    </section>
+      <button class="btn pink" onclick="copyReferral()">
+        📋 Copy Referral Code
+      </button>
 
-    <section class="grid">
+    </div>
+
+
+    <div class="stats">
+
       <div class="glass stat">
         <div class="icon">👤</div>
-        <div class="label">Total Referrals</div>
+        <div class="label">Referrals</div>
         <div class="value" id="refPageCount">0</div>
       </div>
 
       <div class="glass stat">
         <div class="icon">💎</div>
         <div class="label">Referral Bonus</div>
-        <div class="value">৳<span id="refBonus">0</span></div>
+        <div class="value">
+          ৳<span id="refBonus">0</span>
+        </div>
       </div>
-    </section>
 
-    <section class="glass section">
-      <h2>How it works</h2>
-      <p class="muted" style="margin-top:9px">
-        Demo-তে referral count local browser-এ সংরক্ষিত হয়।
-        Real referral system করতে server-side verification লাগবে।
+    </div>
+
+
+    <div class="glass section">
+
+      <h2>How Referral Works</h2>
+
+      <p class="muted" style="margin-top:8px">
+        This is a demo interface. A real referral system
+        should use secure server-side verification.
       </p>
-    </section>
 
-  </main>
+    </div>
+
+  </section>
 
 
   <!-- LEADERBOARD -->
-  <main id="leaderboardPage" class="hidden">
+  <section id="leaderboard" class="page hidden">
 
-    <section class="glass section">
-      <div class="section-head">
+    <div class="glass section">
+
+      <div class="section-title">
+
         <div>
-          <h2>🏆 Leaderboard</h2>
-          <p class="muted">Demo ranking.</p>
+          <h2>🏆 Hall of Fame</h2>
+
+          <p class="muted">
+            Demo weekly leaderboard.
+          </p>
         </div>
+
       </div>
 
-      <div class="list" id="leaderboard"></div>
-    </section>
+      <div id="leaderList"></div>
 
-  </main>
+    </div>
+
+  </section>
 
 
   <!-- PROFILE -->
-  <main id="profilePage" class="hidden">
+  <section id="profile" class="page hidden">
 
-    <section class="glass section">
-      <div class="section-head">
-        <h2>👤 Profile</h2>
+    <div class="glass profile-head">
+
+      <div class="avatar">
+        👤
       </div>
 
-      <div class="list">
-        <div class="row">
-          <div>
-            <div class="row-title">Full Name</div>
-            <div class="row-sub" id="profileName">Demo User</div>
-          </div>
-          <span>👤</span>
+      <h2>Demo User</h2>
+
+      <p class="muted">
+        TaskNova BD member
+      </p>
+
+    </div>
+
+
+    <div class="glass section">
+
+      <h2>👤 Account Information</h2>
+
+      <div class="info">
+
+        <div class="info-row">
+          <span>Full Name</span>
+          <b>Demo User</b>
         </div>
 
-        <div class="row">
-          <div>
-            <div class="row-title">Email</div>
-            <div class="row-sub" id="profileEmail">demo@tasknova.bd</div>
-          </div>
-          <span>✉️</span>
+        <div class="info-row">
+          <span>Email</span>
+          <b>demo@tasknova.bd</b>
         </div>
 
-        <div class="row">
-          <div>
-            <div class="row-title">Account</div>
-            <div class="row-sub">Demo account</div>
-          </div>
-          <span class="green-text">Active</span>
+        <div class="info-row">
+          <span>Status</span>
+          <b style="color:#35e0a0">Active</b>
         </div>
+
+        <div class="info-row">
+          <span>Account Type</span>
+          <b>Demo</b>
+        </div>
+
       </div>
-    </section>
 
-    <section class="glass section">
+    </div>
+
+
+    <div class="glass section">
+
       <h2>⚙️ Demo Settings</h2>
-      <button class="btn secondary" style="margin-top:12px" onclick="resetDemo()">
-        ♻️ Reset Demo Data
+
+      <button
+        class="btn secondary"
+        style="margin-top:12px"
+        onclick="resetDemo()"
+      >
+        ♻️ Reset Demo
       </button>
-    </section>
 
-  </main>
+    </div>
 
+  </section>
 
-  <div class="footer">
-    TaskNova BD • Demo Version • Future-ready UI
-  </div>
 
 </div>
 
 
 <!-- SUBMIT MODAL -->
-<div id="submitModal" class="modal hidden">
+
+<div id="modal" class="modal hidden">
+
   <div class="glass modal-box">
-    <h2>📤 Submit Proof</h2>
-    <p class="muted" id="modalTaskName" style="margin-top:7px"></p>
+
+    <h2>📤 Submit Task</h2>
+
+    <p
+      id="modalTask"
+      class="muted"
+      style="margin-top:7px"
+    ></p>
 
     <textarea
-      id="proofInput"
+      id="proof"
       placeholder="Demo proof/details লিখুন..."
     ></textarea>
 
-    <div class="modal-actions">
-      <button class="btn secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn green" onclick="submitProof()">Submit</button>
+    <div class="modal-buttons">
+
+      <button
+        class="btn secondary"
+        onclick="closeModal()"
+      >
+        Cancel
+      </button>
+
+      <button
+        class="btn green"
+        onclick="submitTask()"
+      >
+        Submit
+      </button>
+
     </div>
+
   </div>
+
 </div>
 
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
+<!-- NAVIGATION -->
 
-  <button class="nav-btn active" data-page="home" onclick="go('home')">
-    <span>🏠</span>Home
+<nav class="nav">
+
+  <button
+    id="nav-home"
+    class="active"
+    onclick="showPage('home')"
+  >
+    <span>🏠</span>
+    Home
   </button>
 
-  <button class="nav-btn" data-page="tasks" onclick="go('tasks')">
-    <span>📋</span>Tasks
+  <button
+    id="nav-tasks"
+    onclick="showPage('tasks')"
+  >
+    <span>📋</span>
+    Tasks
   </button>
 
-  <button class="nav-btn" data-page="wallet" onclick="go('wallet')">
-    <span>💰</span>Wallet
+  <button
+    id="nav-wallet"
+    onclick="showPage('wallet')"
+  >
+    <span>💰</span>
+    Wallet
   </button>
 
-  <button class="nav-btn" data-page="referral" onclick="go('referral')">
-    <span>👥</span>Referral
+  <button
+    id="nav-referral"
+    onclick="showPage('referral')"
+  >
+    <span>👥</span>
+    Referral
   </button>
 
-  <button class="nav-btn" data-page="profile" onclick="go('profile')">
-    <span>👤</span>Profile
+  <button
+    id="nav-profile"
+    onclick="showPage('profile')"
+  >
+    <span>👤</span>
+    Profile
   </button>
 
 </nav>
 
 
 <script>
-/* =========================================
-   TASKNOVA BD DEMO
-========================================= */
 
-const KEY = "tasknova_bd_demo_v1";
+/* ==========================================
+   TASKNOVA BD — DEMO ENGINE
+========================================== */
 
-const defaultData = {
-  balance: 0,
-  totalEarned: 0,
-  completed: 0,
-  pending: 0,
-  referrals: 0,
-  referralBonus: 0,
-  progress: 35,
-  bonusClaimed: false,
-  transactions: [],
-  submissions: []
+const STORAGE_KEY = "tasknova_demo_v2";
+
+const DEFAULT_DATA = {
+  balance:0,
+  totalEarned:0,
+  completed:0,
+  pending:0,
+  referrals:0,
+  referralBonus:0,
+  progress:35,
+  bonusClaimed:false,
+  transactions:[],
+  submissions:[]
 };
 
 let data = loadData();
 let selectedTask = null;
 
-const demoTasks = [
+
+/* ===== TASK DATA ===== */
+
+const TASKS = [
+
   {
-    id: 1,
-    title: "Website Visit Demo",
-    description: "Demo website visit task সম্পূর্ণ করুন।",
-    reward: 5,
-    category: "Visit"
+    id:1,
+    title:"Website Visit",
+    description:"Visit a demo website and review the basic page.",
+    reward:5,
+    category:"Visit"
   },
+
   {
-    id: 2,
-    title: "Social Media Check",
-    description: "Demo social media task-এর instructions দেখুন।",
-    reward: 8,
-    category: "Social"
+    id:2,
+    title:"Social Media Check",
+    description:"Review a demo social media profile.",
+    reward:8,
+    category:"Social"
   },
+
   {
-    id: 3,
-    title: "Simple Survey",
-    description: "একটি ছোট demo survey সম্পূর্ণ করুন।",
-    reward: 12,
-    category: "Survey"
+    id:3,
+    title:"Simple Survey",
+    description:"Complete a short demo survey.",
+    reward:12,
+    category:"Survey"
   },
+
   {
-    id: 4,
-    title: "Content Review",
-    description: "Demo content review করে proof submit করুন।",
-    reward: 15,
-    category: "Review"
+    id:4,
+    title:"Content Review",
+    description:"Read and review demo content.",
+    reward:15,
+    category:"Review"
   },
+
   {
-    id: 5,
-    title: "App Testing",
-    description: "Demo app testing task-এর flow দেখুন।",
-    reward: 20,
-    category: "Testing"
+    id:5,
+    title:"App Testing",
+    description:"Explore a demo application interface.",
+    reward:20,
+    category:"Testing"
   },
+
   {
-    id: 6,
-    title: "Daily Activity",
-    description: "আজকের demo activity সম্পূর্ণ করুন।",
-    reward: 10,
-    category: "Daily"
+    id:6,
+    title:"Daily Activity",
+    description:"Complete today's demo activity.",
+    reward:10,
+    category:"Daily"
   }
+
 ];
 
+
+/* ===== LOAD/SAVE ===== */
+
 function loadData(){
+
   try{
-    const saved = localStorage.getItem(KEY);
+
+    const saved =
+      localStorage.getItem(STORAGE_KEY);
 
     if(!saved){
-      return {...defaultData};
+      return {...DEFAULT_DATA};
     }
 
     return {
-      ...defaultData,
+      ...DEFAULT_DATA,
       ...JSON.parse(saved)
     };
 
-  }catch(e){
-    return {...defaultData};
+  }catch(error){
+
+    return {...DEFAULT_DATA};
+
   }
+
 }
 
 function saveData(){
-  localStorage.setItem(KEY, JSON.stringify(data));
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(data)
+  );
+
 }
+
+
+/* ===== MONEY ===== */
 
 function money(value){
+
   return Number(value || 0).toFixed(2);
+
 }
 
+
+/* ===== TOAST ===== */
+
 function toast(message){
-  const el = document.getElementById("toast");
+
+  const el =
+    document.getElementById("toast");
 
   el.textContent = message;
+
   el.classList.add("show");
 
   clearTimeout(window.toastTimer);
 
-  window.toastTimer = setTimeout(()=>{
-    el.classList.remove("show");
-  },2200);
+  window.toastTimer =
+    setTimeout(()=>{
+      el.classList.remove("show");
+    },2200);
+
 }
 
-function go(page){
+
+/* ===== PAGE NAVIGATION ===== */
+
+function showPage(page){
 
   const pages = [
     "home",
@@ -807,22 +1326,62 @@ function go(page){
   ];
 
   pages.forEach(name=>{
-    const el = document.getElementById(name+"Page");
 
-    if(el){
-      el.classList.toggle(
+    const element =
+      document.getElementById(name);
+
+    if(element){
+
+      element.classList.toggle(
         "hidden",
         name !== page
       );
+
     }
+
   });
 
-  document.querySelectorAll(".nav-btn").forEach(btn=>{
-    btn.classList.toggle(
-      "active",
-      btn.dataset.page === page
+
+  /* Theme */
+
+  document.body.className =
+    page + "-theme";
+
+
+  /* Animation restart */
+
+  const current =
+    document.getElementById(page);
+
+  if(current){
+
+    current.classList.remove("page");
+
+    void current.offsetWidth;
+
+    current.classList.add("page");
+
+  }
+
+
+  /* Navigation */
+
+  document.querySelectorAll(".nav button")
+    .forEach(button=>{
+      button.classList.remove("active");
+    });
+
+  const nav =
+    document.getElementById(
+      "nav-" + page
     );
-  });
+
+  if(nav){
+    nav.classList.add("active");
+  }
+
+
+  /* Page-specific rendering */
 
   if(page === "tasks"){
     renderTasks();
@@ -840,213 +1399,288 @@ function go(page){
     renderLeaderboard();
   }
 
+
   updateUI();
 
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
+
 }
+
+
+/* ===== UPDATE UI ===== */
 
 function updateUI(){
 
-  document.getElementById("homeBalance").textContent =
-    money(data.balance);
+  document.getElementById("homeBalance")
+    .textContent = money(data.balance);
 
-  document.getElementById("walletBalance").textContent =
-    money(data.balance);
+  document.getElementById("walletBalance")
+    .textContent = money(data.balance);
 
-  document.getElementById("totalEarned").textContent =
-    money(data.totalEarned);
+  document.getElementById("totalEarned")
+    .textContent = money(data.totalEarned);
 
-  document.getElementById("completedCount").textContent =
-    data.completed;
+  document.getElementById("completed")
+    .textContent = data.completed;
 
-  document.getElementById("pendingCount").textContent =
-    data.pending;
+  document.getElementById("pending")
+    .textContent = data.pending;
 
-  document.getElementById("refCount").textContent =
-    data.referrals;
+  document.getElementById("referrals")
+    .textContent = data.referrals;
 
-  document.getElementById("progressBar").style.width =
-    Math.min(100, Number(data.progress || 0)) + "%";
+  document.getElementById("refPageCount")
+    .textContent = data.referrals;
 
-  document.getElementById("progressText").textContent =
-    Math.min(100, Number(data.progress || 0)) + "%";
+  document.getElementById("refBonus")
+    .textContent = money(data.referralBonus);
 
-  const refPageCount =
-    document.getElementById("refPageCount");
+  document.getElementById("homeProgress")
+    .style.width =
+      Math.min(
+        100,
+        Number(data.progress || 0)
+      ) + "%";
 
-  if(refPageCount){
-    refPageCount.textContent = data.referrals;
-  }
+  document.getElementById("homeProgressText")
+    .textContent =
+      Math.min(
+        100,
+        Number(data.progress || 0)
+      ) + "%";
 
-  const refBonus =
-    document.getElementById("refBonus");
-
-  if(refBonus){
-    refBonus.textContent = money(data.referralBonus);
-  }
 }
 
-function escapeHtml(value){
+
+/* ===== ESCAPE HTML ===== */
+
+function escapeHTML(value){
+
   return String(value ?? "")
     .replaceAll("&","&amp;")
     .replaceAll("<","&lt;")
     .replaceAll(">","&gt;")
     .replaceAll('"',"&quot;")
     .replaceAll("'","&#039;");
+
 }
+
+
+/* ===== TASKS ===== */
 
 function renderTasks(){
 
-  const box = document.getElementById("taskList");
-  const search = (
-    document.getElementById("taskSearch")?.value || ""
-  ).toLowerCase().trim();
+  const list =
+    document.getElementById("taskList");
 
-  const rows = demoTasks.filter(task=>{
-    return (
-      task.title.toLowerCase().includes(search) ||
-      task.description.toLowerCase().includes(search) ||
-      task.category.toLowerCase().includes(search)
-    );
-  });
+  const search =
+    (
+      document.getElementById("taskSearch")
+      ?.value || ""
+    )
+    .toLowerCase()
+    .trim();
 
-  if(rows.length === 0){
 
-    box.innerHTML = `
+  const filtered =
+    TASKS.filter(task=>{
+
+      return (
+        task.title.toLowerCase().includes(search) ||
+        task.description.toLowerCase().includes(search) ||
+        task.category.toLowerCase().includes(search)
+      );
+
+    });
+
+
+  if(!filtered.length){
+
+    list.innerHTML = `
       <div class="empty">
-        🔎 কোনো task পাওয়া যায়নি।
+        🔎 No demo tasks found.
       </div>
     `;
 
     return;
+
   }
 
-  box.innerHTML = rows.map(task=>{
 
-    const already =
-      data.submissions.some(
-        item => item.taskId === task.id &&
-        item.status === "pending"
-      );
+  list.innerHTML =
+    filtered.map(task=>{
 
-    return `
-      <article class="task">
+      const pending =
+        data.submissions.some(
+          item =>
+            item.taskId === task.id &&
+            item.status === "pending"
+        );
 
-        <div class="task-top">
 
-          <div>
-            <h3>${escapeHtml(task.title)}</h3>
+      return `
 
-            <p class="muted">
-              ${escapeHtml(task.description)}
-            </p>
+        <article class="task">
 
-            <span class="chip">
-              ${escapeHtml(task.category)}
-            </span>
+          <div class="task-head">
+
+            <div>
+
+              <h3>
+                ${escapeHTML(task.title)}
+              </h3>
+
+              <p class="muted">
+                ${escapeHTML(task.description)}
+              </p>
+
+              <span class="tag">
+                ${escapeHTML(task.category)}
+              </span>
+
+            </div>
+
+            <div class="reward">
+              ৳${money(task.reward)}
+            </div>
+
           </div>
 
-          <div class="reward">
-            ৳${money(task.reward)}
+
+          <div class="task-actions">
+
+            <button
+              class="btn secondary"
+              onclick="openTask(${task.id})"
+            >
+              🔗 Open
+            </button>
+
+            <button
+              class="btn green"
+              onclick="openSubmit(${task.id})"
+              ${pending ? "disabled" : ""}
+            >
+              ${pending ? "⏳ Pending" : "📤 Submit"}
+            </button>
+
           </div>
 
-        </div>
+        </article>
 
-        <div class="task-actions">
+      `;
 
-          <button
-            class="btn secondary"
-            onclick="openTask(${task.id})"
-          >
-            🔗 Open Task
-          </button>
+    }).join("");
 
-          <button
-            class="btn green"
-            ${already ? "disabled" : ""}
-            onclick="openSubmit(${task.id})"
-          >
-            ${already ? "⏳ Pending" : "📤 Submit Proof"}
-          </button>
-
-        </div>
-
-      </article>
-    `;
-
-  }).join("");
 }
+
+
+/* ===== TASK REFRESH ===== */
 
 function refreshTasks(){
 
-  const box = document.getElementById("taskList");
+  const list =
+    document.getElementById("taskList");
 
-  box.innerHTML = `
+  list.innerHTML = `
     <div class="empty">
-      🔄 Tasks refreshing...
+      🔄 Refreshing tasks...
     </div>
   `;
 
+
   setTimeout(()=>{
+
     renderTasks();
-    toast("✅ শুধু Tasks list refresh হয়েছে");
+
+    toast(
+      "✅ Task list refreshed"
+    );
+
   },500);
+
 }
+
+
+/* ===== OPEN TASK ===== */
 
 function openTask(id){
 
   const task =
-    demoTasks.find(item => item.id === id);
+    TASKS.find(
+      item => item.id === id
+    );
 
   if(!task) return;
 
-  toast("🔗 Demo task opened: " + task.title);
+  toast(
+    "🔗 Opened: " + task.title
+  );
+
 }
+
+
+/* ===== SUBMIT ===== */
 
 function openSubmit(id){
 
   const task =
-    demoTasks.find(item => item.id === id);
+    TASKS.find(
+      item => item.id === id
+    );
 
   if(!task) return;
 
   selectedTask = task;
 
-  document.getElementById("modalTaskName").textContent =
-    task.title + " • Reward ৳" + money(task.reward);
+  document.getElementById("modalTask")
+    .textContent =
+      task.title +
+      " • Reward ৳" +
+      money(task.reward);
 
-  document.getElementById("proofInput").value = "";
+  document.getElementById("proof")
+    .value = "";
 
-  document
-    .getElementById("submitModal")
+  document.getElementById("modal")
     .classList.remove("hidden");
+
 }
+
 
 function closeModal(){
 
   selectedTask = null;
 
-  document
-    .getElementById("submitModal")
+  document.getElementById("modal")
     .classList.add("hidden");
+
 }
 
-function submitProof(){
+
+function submitTask(){
 
   if(!selectedTask) return;
 
+
   const proof =
-    document.getElementById("proofInput").value.trim();
+    document.getElementById("proof")
+      .value.trim();
+
 
   if(!proof){
 
-    toast("⚠️ আগে proof/details লিখুন");
+    toast(
+      "⚠️ Please enter demo proof"
+    );
 
     return;
+
   }
+
 
   const exists =
     data.submissions.some(
@@ -1055,26 +1689,40 @@ function submitProof(){
         item.status === "pending"
     );
 
+
   if(exists){
 
-    toast("⏳ এই task ইতিমধ্যে pending");
+    toast(
+      "⏳ This task is already pending"
+    );
 
     closeModal();
 
     return;
+
   }
 
+
   data.submissions.unshift({
+
     id:Date.now(),
+
     taskId:selectedTask.id,
+
     task:selectedTask.title,
+
     reward:selectedTask.reward,
+
     proof:proof,
+
     status:"pending",
-    date:new Date().toLocaleString("bn-BD")
+
+    date:new Date().toLocaleString()
+
   });
 
-  data.pending += 1;
+
+  data.pending++;
 
   data.progress =
     Math.min(
@@ -1082,59 +1730,130 @@ function submitProof(){
       Number(data.progress || 0) + 5
     );
 
+
   saveData();
 
   closeModal();
+
   renderTasks();
+
   updateUI();
 
-  toast("✅ Demo proof submitted!");
+  toast(
+    "✅ Demo task submitted"
+  );
+
 }
+
+
+/* ===== BONUS ===== */
+
+function claimBonus(){
+
+  if(data.bonusClaimed){
+
+    toast(
+      "🎁 Today's bonus already claimed"
+    );
+
+    return;
+
+  }
+
+
+  data.bonusClaimed = true;
+
+  data.balance += 5;
+
+  data.totalEarned += 5;
+
+
+  data.transactions.unshift({
+
+    id:Date.now(),
+
+    title:"Daily Demo Bonus",
+
+    amount:5,
+
+    date:new Date().toLocaleString()
+
+  });
+
+
+  saveData();
+
+  updateUI();
+
+  renderTransactions();
+
+  toast(
+    "🎉 ৳5 demo bonus added!"
+  );
+
+}
+
+
+/* ===== TRANSACTIONS ===== */
 
 function renderTransactions(){
 
   const box =
-    document.getElementById("transactions");
+    document.getElementById(
+      "transactions"
+    );
+
 
   if(!data.transactions.length){
 
     box.innerHTML = `
       <div class="empty">
-        এখনো কোনো demo transaction নেই।
+        No demo transactions yet.
       </div>
     `;
 
     return;
+
   }
+
 
   box.innerHTML =
     data.transactions.map(item=>`
 
-      <div class="row">
+      <div class="transaction">
 
         <div>
-          <div class="row-title">
-            ${escapeHtml(item.title)}
+
+          <b>
+            ${escapeHTML(item.title)}
+          </b>
+
+          <div class="muted">
+            ${escapeHTML(item.date)}
           </div>
 
-          <div class="row-sub">
-            ${escapeHtml(item.date)}
-          </div>
         </div>
 
-        <div class="green-text">
+        <div class="plus">
           +৳${money(item.amount)}
         </div>
 
       </div>
 
     `).join("");
+
 }
+
+
+/* ===== REFERRAL ===== */
 
 function renderReferral(){
 
   let code =
-    localStorage.getItem("tasknova_ref_code");
+    localStorage.getItem(
+      "tasknova_referral_code"
+    );
+
 
   if(!code){
 
@@ -1142,141 +1861,165 @@ function renderReferral(){
       "TNBD-" +
       Math.random()
         .toString(36)
-        .substring(2,7)
+        .substring(2,8)
         .toUpperCase();
 
     localStorage.setItem(
-      "tasknova_ref_code",
+      "tasknova_referral_code",
       code
     );
+
   }
 
-  document.getElementById("refCode").textContent =
-    code;
 
-  updateUI();
+  document.getElementById("refCode")
+    .textContent = code;
+
 }
+
 
 function copyReferral(){
 
   const code =
-    document.getElementById("refCode").textContent;
+    document.getElementById("refCode")
+      .textContent;
+
 
   if(navigator.clipboard){
 
-    navigator.clipboard.writeText(code)
+    navigator.clipboard
+      .writeText(code)
       .then(()=>{
-        toast("✅ Referral code copied!");
+        toast(
+          "✅ Referral code copied"
+        );
       })
       .catch(()=>{
-        toast("Referral code: " + code);
+        toast(
+          "Code: " + code
+        );
       });
 
   }else{
 
-    toast("Referral code: " + code);
+    toast(
+      "Code: " + code
+    );
 
   }
+
 }
+
+
+/* ===== LEADERBOARD ===== */
 
 function renderLeaderboard(){
 
-  const box =
-    document.getElementById("leaderboard");
-
   const players = [
+
     ["🥇","Nova King","৳12,450"],
+
     ["🥈","Task Master","৳9,820"],
+
     ["🥉","Earn Pro","৳7,650"],
+
     ["4","Daily Worker","৳5,420"],
+
     ["5","Smart User","৳4,980"],
+
     ["6","Demo User","৳" + money(data.totalEarned)]
+
   ];
 
-  box.innerHTML =
-    players.map(item=>`
 
-      <div class="row">
+  document.getElementById("leaderList")
+    .innerHTML =
+      players.map(player=>`
 
-        <div style="display:flex;align-items:center;gap:10px">
+        <div class="rank-row">
 
-          <div class="rank">
-            ${item[0]}
+          <div class="rank-number">
+            ${player[0]}
           </div>
 
-          <div>
-            <div class="row-title">
-              ${escapeHtml(item[1])}
-            </div>
+          <div class="rank-info">
 
-            <div class="row-sub">
+            <b>
+              ${escapeHTML(player[1])}
+            </b>
+
+            <div class="muted">
               Weekly demo earnings
             </div>
+
+          </div>
+
+          <div class="rank-money">
+            ${escapeHTML(player[2])}
           </div>
 
         </div>
 
-        <div class="green-text">
-          ${escapeHtml(item[2])}
-        </div>
+      `).join("");
 
-      </div>
-
-    `).join("");
 }
 
-function dailyBonus(){
 
-  if(data.bonusClaimed){
-
-    toast("🎁 আজকের demo bonus already claimed");
-
-    return;
-  }
-
-  data.bonusClaimed = true;
-  data.balance += 5;
-  data.totalEarned += 5;
-
-  data.transactions.unshift({
-    id:Date.now(),
-    title:"Daily Demo Bonus",
-    amount:5,
-    date:new Date().toLocaleString("bn-BD")
-  });
-
-  saveData();
-  updateUI();
-  renderTransactions();
-
-  toast("🎉 ৳5 demo bonus added!");
-}
+/* ===== RESET ===== */
 
 function resetDemo(){
 
-  if(!confirm("Demo data reset করবেন?")) return;
+  if(
+    !confirm(
+      "Reset all demo data?"
+    )
+  ){
+    return;
+  }
 
-  data = {...defaultData};
+
+  data =
+    {...DEFAULT_DATA};
+
+
+  localStorage.removeItem(
+    "tasknova_referral_code"
+  );
+
+
   saveData();
 
-  localStorage.removeItem("tasknova_ref_code");
-
-  updateUI();
   renderTasks();
+
   renderTransactions();
+
   renderReferral();
 
-  toast("♻️ Demo data reset হয়েছে");
+  renderLeaderboard();
 
-  go("home");
+  updateUI();
+
+  showPage("home");
+
+  toast(
+    "♻️ Demo reset complete"
+  );
+
 }
 
-/* Initial render */
+
+/* ===== INITIALIZE ===== */
+
 updateUI();
+
 renderTasks();
+
 renderTransactions();
+
 renderReferral();
+
 renderLeaderboard();
+
 </script>
 
 </body>
